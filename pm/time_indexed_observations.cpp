@@ -20,7 +20,9 @@ int main()
 
   int event_count = 0;
 
-  for (int i = 0; i <= (std::size(prices) - 6); i++)
+  constexpr std::size_t horizon = 5;
+
+  for (std::size_t i = 0; i + horizon < prices.size(); i++)
   {
     double current_price = prices[i];
     double future_price = prices[i + 5];
